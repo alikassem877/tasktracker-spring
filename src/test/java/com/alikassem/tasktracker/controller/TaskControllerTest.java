@@ -128,6 +128,15 @@ class TaskControllerTest extends PostgresIntegrationTest {
     }
 
     @Test
+void getTaskById_shouldReturn404_whenTaskNotFound() throws Exception {
+    String token = registerAndLogin(uniqueEmail());
+
+    mockMvc.perform(get("/api/tasks/99999999")
+            .header("Authorization", "Bearer " + token))
+            .andExpect(status().isNotFound());
+}
+
+    @Test
     void register_shouldReturn409_whenEmailAlreadyExists() throws Exception {
         String email = uniqueEmail();
 
