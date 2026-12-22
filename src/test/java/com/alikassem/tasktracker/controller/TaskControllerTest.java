@@ -49,4 +49,23 @@ class TaskControllerTest {
         mockMvc.perform(get("/api/tasks/999"))
                 .andExpect(status().isNotFound());
     }
+
+
+@Test
+void createTask_shouldReturn400_whenJsonIsMalformed() throws Exception {
+    mockMvc.perform(post("/api/tasks")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{ invalid json"))
+            .andExpect(status().isBadRequest());
+}
+
+@Test
+void getTaskById_shouldReturn500_whenUnexpectedErrorOccurs() throws Exception {
+    when(taskService.getTaskById(1L))
+            .thenThrow(new IllegalStateException("Internal test error"));
+
+    mockMvc.perform(get("/api/tasks/1"))
+            .andExpect(status().isInternalServerError());
+}
+
 }
