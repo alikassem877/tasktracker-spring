@@ -9,6 +9,8 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.alikassem.tasktracker.exception.EmailAlreadyRegisteredException;
+import org.springframework.security.authentication.BadCredentialsException;
 
 import java.util.Map;
 import java.util.Objects;
@@ -88,4 +90,24 @@ public class GlobalExceptionHandler {
 
         return problem;
     }
+
+    @ExceptionHandler(EmailAlreadyRegisteredException.class)
+public ProblemDetail handleDuplicateEmail(
+        EmailAlreadyRegisteredException exception) {
+
+    return ProblemDetail.forStatusAndDetail(
+            HttpStatus.CONFLICT,
+            "An account with this email already exists."
+    );
+}
+
+@ExceptionHandler(BadCredentialsException.class)
+public ProblemDetail handleBadCredentials(
+        BadCredentialsException exception) {
+
+    return ProblemDetail.forStatusAndDetail(
+            HttpStatus.UNAUTHORIZED,
+            "Invalid email or password."
+    );
+}
 }
