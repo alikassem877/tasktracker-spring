@@ -1,0 +1,26 @@
+@baseUrl = http://localhost:8082
+@taskId = 1
+
+### 1. Get all tasks
+GET {{baseUrl}}/api/tasks
+
+### 2. Create a task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Spring Boot",
+  "priority": "HIGH"
+}
+
+### 3. Get one task
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 4. Complete a task
+PUT {{baseUrl}}/api/tasks/{{taskId}}/complete
+
+### 5. Delete a task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+
+### 6. Check application health
+GET {{baseUrl}}/actuator/health
