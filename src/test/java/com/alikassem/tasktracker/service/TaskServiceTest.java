@@ -1,10 +1,11 @@
-
 package com.alikassem.tasktracker.service;
 
 import com.alikassem.tasktracker.entity.TaskItem;
 import com.alikassem.tasktracker.entity.TaskPriority;
+import com.alikassem.tasktracker.entity.User;
 import com.alikassem.tasktracker.exception.TaskNotFoundException;
 import com.alikassem.tasktracker.repository.TaskRepository;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -27,24 +28,33 @@ class TaskServiceTest {
 
     @Test
     void completeTask_shouldMarkTaskAsDone() {
-        TaskItem task = new TaskItem("Learn Spring Boot", TaskPriority.HIGH);
+        User user = new User("test@example.com", "password-hash");
 
-        when(taskRepository.findById(1L)).thenReturn(Optional.of(task));
+        TaskItem task = new TaskItem(
+                "Learn Spring Boot",
+                TaskPriority.HIGH,
+                user
+        );
 
-        taskService.completeTask(1L);
+        when(taskRepository.findByIdAndUserId(1L, 10L))
+                .thenReturn(Optional.of(task));
+
+        taskService.completeTask(1L, 10L);
 
         assertTrue(task.isDone());
-        verify(taskRepository).findById(1L);
+
+        verify(taskRepository).findByIdAndUserId(1L, 10L);
         verify(taskRepository, never()).save(any());
     }
 
     @Test
     void completeTask_shouldThrowException_whenTaskNotFound() {
-        when(taskRepository.findById(999L)).thenReturn(Optional.empty());
+        when(taskRepository.findByIdAndUserId(999L, 10L))
+                .thenReturn(Optional.empty());
 
         assertThrows(
                 TaskNotFoundException.class,
-                () -> taskService.completeTask(999L)
+                () -> taskService.completeTask(999L, 10L)
         );
     }
 }

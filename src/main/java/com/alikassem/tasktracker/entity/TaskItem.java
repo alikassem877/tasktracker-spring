@@ -1,7 +1,6 @@
 package com.alikassem.tasktracker.entity;
 
 import jakarta.persistence.*;
-import org.springframework.transaction.annotation.Transactional;
 
 @Entity
 @Table(name = "tasks")
@@ -21,13 +20,18 @@ public class TaskItem {
     @Column(nullable = false)
     private boolean done;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
     protected TaskItem() {
     }
 
-    public TaskItem(String title, TaskPriority priority) {
+    public TaskItem(String title, TaskPriority priority, User user) {
         this.title = title;
         this.priority = priority;
         this.done = false;
+        this.user = user;
     }
 
     public Long getId() {
@@ -44,6 +48,10 @@ public class TaskItem {
 
     public boolean isDone() {
         return done;
+    }
+
+    public User getUser() {
+        return user;
     }
 
     public void complete() {
