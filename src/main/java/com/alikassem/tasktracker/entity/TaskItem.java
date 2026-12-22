@@ -1,6 +1,7 @@
 package com.alikassem.tasktracker.entity;
 
 import jakarta.persistence.*;
+import org.springframework.transaction.annotation.Transactional;
 
 @Entity
 @Table(name = "tasks")

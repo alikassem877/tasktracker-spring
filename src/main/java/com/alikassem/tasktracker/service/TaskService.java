@@ -4,6 +4,7 @@ import com.alikassem.tasktracker.entity.TaskItem;
 import com.alikassem.tasktracker.exception.TaskNotFoundException;
 import com.alikassem.tasktracker.repository.TaskRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -29,11 +30,11 @@ public class TaskService {
         return taskRepository.save(task);
     }
 
+    @Transactional
     public void completeTask(Long id) {
-        TaskItem task = getTaskById(id);
-        task.complete();
-        taskRepository.save(task);
-    }
+    TaskItem task = getTaskById(id);
+    task.complete();
+}
 
     public void deleteTask(Long id) {
         TaskItem task = getTaskById(id);
