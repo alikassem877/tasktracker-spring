@@ -119,3 +119,5 @@ A .NET version of the same TaskTracker API is available in my `TaskTracker` repo
 ## License
 
 This project is intended for learning and portfolio demonstration.
+
+The Angular frontend is available in the [TaskTracker Angular](https://github.com/alikassem877/tasktracker-angular) repository.
