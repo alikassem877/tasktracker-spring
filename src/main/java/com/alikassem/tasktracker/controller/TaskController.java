@@ -5,7 +5,6 @@ import com.alikassem.tasktracker.dto.CreateTaskRequest;
 import com.alikassem.tasktracker.dto.TaskResponse;
 import com.alikassem.tasktracker.entity.TaskItem;
 import com.alikassem.tasktracker.entity.User;
-import com.alikassem.tasktracker.exception.TaskNotFoundException;
 import com.alikassem.tasktracker.repository.UserRepository;
 import com.alikassem.tasktracker.service.TaskService;
 

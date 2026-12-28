@@ -9,7 +9,6 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import com.alikassem.tasktracker.exception.EmailAlreadyRegisteredException;
 import org.springframework.security.authentication.BadCredentialsException;
 
 import java.util.Map;
