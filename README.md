@@ -1,123 +1,60 @@
-# TaskTracker – Spring Boot
+# TaskTracker — Spring Boot + Angular
 
-A RESTful task management API built with Spring Boot, PostgreSQL, and JWT authentication. This project is a Spring Boot implementation of my TaskTracker API, focusing on secure authentication, user-owned tasks, automated testing, and containerized deployment.
+Full-stack task management application built with Spring Boot, Angular, and Microsoft SQL Server.
 
-## Tech Stack
+## Technology Stack
 
-- Java 25
-- Spring Boot 4
-- Spring Security and JWT
-- Spring Data JPA / Hibernate
-- PostgreSQL 17
-- Flyway database migrations
-- Maven
-- JUnit 5, Testcontainers
-- Docker and Docker Compose
-- GitHub Actions
+- Backend: Java 25, Spring Boot, Spring Security, Spring Data JPA
+- Frontend: Angular, TypeScript
+- Database: Microsoft SQL Server 2022
+- Migrations: Flyway
+- Infrastructure: Docker, Docker Compose
+- CI: GitHub Actions
 
-## API Endpoints
+## Project Structure
 
-Base URL: `http://localhost:8083`
-
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| POST | `/api/auth/register` | Register a user | Public |
-| POST | `/api/auth/login` | Authenticate and receive a JWT | Public |
-| GET | `/api/tasks` | Get the current user's tasks | Required |
-| GET | `/api/tasks/{id}` | Get a task by ID | Required |
-| POST | `/api/tasks` | Create a task | Required |
-| PUT | `/api/tasks/{id}/complete` | Mark a task as complete | Required |
-| DELETE | `/api/tasks/{id}` | Delete a task | Required |
-| GET | `/actuator/health` | Health check | Public |
-
-Protected endpoints require a bearer token:
-
-`Authorization: Bearer <your-token>`
+- `backend/` — Spring Boot REST API
+- `frontend/` — Angular application
+- `compose.yaml` — Full-stack Docker Compose configuration
+- `.github/workflows/` — Backend and frontend CI workflows
 
 ## Run with Docker Compose
 
-### Prerequisites
+1. Copy `.env.example` to `.env`.
+2. Set strong values for the environment variables.
+3. Start the application:
 
-- Docker Desktop
-- Git
+   `docker compose up --build -d`
 
-### 1. Clone the repository
+### Local URLs
 
-```bash
-git clone https://github.com/alikassem877/tasktracker-spring.git
-cd tasktracker-spring
-```
+- Angular: http://localhost:8085
+- API: http://localhost:8083
+- API health: http://localhost:8083/actuator/health
+- SQL Server: `localhost,14334`
 
-### 2. Configure environment variables
+Stop the application:
 
-Copy the example environment file:
+`docker compose down`
 
-```powershell
-Copy-Item .env.example .env
-```
+## Local Development
 
-Edit `.env` and replace the placeholder database password and JWT secret with strong, unique values.
+Backend:
 
-Never commit `.env`.
+`cd backend`
 
-### 3. Start the application
+`.\mvnw.cmd spring-boot:run`
 
-```bash
-docker compose up --build -d
-```
+Frontend:
 
-The API will be available at:
+`cd frontend`
 
-`http://localhost:8083`
+`npm ci`
 
-Health check:
+`npm start`
 
-`http://localhost:8083/actuator/health`
+## Configuration
 
-View logs:
+The root `.env` file contains local Docker Compose configuration and must never be committed.
 
-```bash
-docker compose logs -f api
-```
-
-## Run Tests
-
-Run the complete Maven verification lifecycle:
-
-```powershell
-.\mvnw.cmd -B verify
-```
-
-Integration tests use Testcontainers with PostgreSQL.
-
-## Architecture and Security Decisions
-
-- **JWT authentication:** Stateless bearer-token authentication.
-- **Password security:** Passwords are hashed using BCrypt.
-- **Login behavior:** A dummy BCrypt hash is used for unknown email addresses to reduce timing differences between authentication failures.
-- **Task ownership:** Users can access only their own tasks. Requests for another user's task return 404.
-- **Database migrations:** Flyway manages schema changes; Hibernate uses `ddl-auto=validate`.
-- **Testing:** PostgreSQL integration tests run through Testcontainers.
-- **Container security:** Multi-stage Docker build with a non-root runtime user.
-- **CI:** GitHub Actions runs Maven verification on pushes and pull requests targeting `main`.
-
-## Known Gaps and Future Improvements
-
-- Login rate limiting is not implemented in this Spring Boot version.
-- Role-based authorization.
-- Refresh-token support.
-- Additional API documentation and integration coverage.
-
-## CI Status
-
-[![CI](https://github.com/alikassem877/tasktracker-spring/actions/workflows/ci.yml/badge.svg)](https://github.com/alikassem877/tasktracker-spring/actions/workflows/ci.yml)
-
-## Related Project
-
-A .NET version of the same TaskTracker API is available in my `TaskTracker` repository.
-
-## License
-
-This project is intended for learning and portfolio demonstration.
-
-The Angular frontend is available in the [TaskTracker Angular](https://github.com/alikassem877/tasktracker-angular) repository.
+See `.env.example` for the required variables.

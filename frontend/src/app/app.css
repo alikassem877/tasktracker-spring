@@ -1,0 +1,30 @@
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+section {
+  margin-top: 32px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+nav button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+nav button[aria-pressed="true"] {
+  background: #2563eb;
+  color: white;
+}

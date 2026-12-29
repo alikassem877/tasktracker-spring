@@ -1,0 +1,37 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="title">Task title</label>
+
+  <input
+    id="title"
+    type="text"
+    formControlName="title"
+    maxlength="100"
+    placeholder="Enter a task..."
+    [attr.aria-invalid]="
+      form.controls.title.touched && form.controls.title.invalid
+    "
+    aria-describedby="title-errors"
+  />
+
+  <div id="title-errors">
+    @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+      <p role="alert">Title is required.</p>
+    }
+
+    @if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
+      <p role="alert">Title cannot exceed 100 characters.</p>
+    }
+  </div>
+
+  <label for="priority">Priority</label>
+
+  <select id="priority" formControlName="priority">
+    @for (priority of priorities; track priority) {
+      <option [value]="priority">{{ priority }}</option>
+    }
+  </select>
+
+  <button type="submit">
+    Add task
+  </button>
+</form>
