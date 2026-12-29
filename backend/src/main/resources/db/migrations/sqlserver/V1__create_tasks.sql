@@ -1,0 +1,6 @@
+CREATE TABLE tasks (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    priority VARCHAR(20) NOT NULL,
+    done BIT NOT NULL DEFAULT 0
+);

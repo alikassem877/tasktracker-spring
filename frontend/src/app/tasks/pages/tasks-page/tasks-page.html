@@ -1,0 +1,134 @@
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">T</div>
+      <span>TaskTracker</span>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">WORKSPACE</span>
+
+      <a class="nav-item active" href="/">
+        <span>▦</span>
+        My Tasks
+      </a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="profile-avatar">U</div>
+      <div>
+        <strong>My Workspace</strong>
+        <span>Personal account</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">WORKSPACE / TASKS</span>
+        <h1>My Tasks</h1>
+        <p>Stay organized and get things done.</p>
+      </div>
+
+      <div class="today-label">
+        <span class="status-dot"></span>
+        Workspace active
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">Total tasks</span>
+        <strong>{{ tasks().length }}</strong>
+        <span class="stat-description">All your tasks</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong>{{ completedCount() }}</strong>
+        <span class="stat-description">Successfully finished</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Remaining</span>
+        <strong>{{ tasks().length - completedCount() }}</strong>
+        <span class="stat-description">Still in progress</span>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel create-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">GET STARTED</span>
+            <h2>Create a task</h2>
+          </div>
+          <span class="heading-icon">＋</span>
+        </div>
+
+        <p class="panel-description">
+          Add something you want to accomplish.
+        </p>
+
+        <app-task-form (taskAdded)="addTask($event)" />
+      </article>
+
+      <article class="panel tasks-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">YOUR WORK</span>
+            <h2>Task overview</h2>
+          </div>
+          <span class="task-count">{{ tasks().length }} tasks</span>
+        </div>
+
+        @if (tasks().length > 0) {
+          <div class="search-wrapper">
+            <span>⌕</span>
+            <input
+              id="task-search"
+              type="search"
+              placeholder="Search your tasks..."
+              [formControl]="searchControl"
+            />
+          </div>
+        }
+
+        @if (loading()) {
+          <div class="state-message" role="status">
+            <span class="loader"></span>
+            <p>Loading your tasks...</p>
+          </div>
+        } @else if (error()) {
+          <div class="state-message error-state" role="alert">
+            <p>{{ error() }}</p>
+            <button type="button" (click)="loadTasks()">Try again</button>
+          </div>
+        } @else if (tasks().length === 0) {
+          <div class="state-message">
+            <div class="empty-icon">✓</div>
+            <h3>Nothing here yet</h3>
+            <p>Create your first task to get started.</p>
+          </div>
+        } @else if (filteredTasks().length === 0) {
+          <div class="state-message">
+            <h3>No matching tasks</h3>
+            <p>Try another search term.</p>
+          </div>
+        } @else {
+          <app-task-list
+            [tasks]="filteredTasks()"
+            (taskCompleted)="completeTask($event)"
+            (taskDeleted)="deleteTask($event)"
+          />
+        }
+      </article>
+    </section>
+
+    <footer class="dashboard-footer">
+      TaskTracker · Built to help you stay productive.
+    </footer>
+  </main>
+</div>
