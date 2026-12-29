@@ -1,0 +1,53 @@
+<main class="container">
+  <h1>TaskTracker</h1>
+  <p>Manage your tasks efficiently.</p>
+
+  <section>
+    <h2>Add a task</h2>
+
+    <app-task-form
+      (taskAdded)="addTask($event)"
+    />
+  </section>
+
+  <section>
+    <h2>My tasks</h2>
+
+    <p>
+      Completed: {{ store.completedCount() }} /
+      {{ store.tasks().length }}
+    </p>
+
+    <nav aria-label="Task filters">
+      <button
+        type="button"
+        (click)="setFilter('All')"
+        [attr.aria-pressed]="store.filter() === 'All'"
+      >
+        All
+      </button>
+
+      <button
+        type="button"
+        (click)="setFilter('Active')"
+        [attr.aria-pressed]="store.filter() === 'Active'"
+      >
+        Active
+      </button>
+
+      <button
+        type="button"
+        (click)="setFilter('Done')"
+        [attr.aria-pressed]="store.filter() === 'Done'"
+      >
+        Done
+      </button>
+    </nav>
+
+    <app-task-list
+      [tasks]="store.filteredTasks()"
+      (taskToggled)="store.toggleTask($event)"
+      (taskDeleted)="store.deleteTask($event)"
+    />
+  </section>
+</main>
